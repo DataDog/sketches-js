@@ -10,7 +10,7 @@ import { sumOfRange } from './util';
 
 /**
  * `CollapsingHighestDenseStore` is a dense store that keeps all the bins between
- * the bin for the `minKey` and the `maxKey`, but collapsing the left-most bins
+ * the bin for the `minKey` and the `maxKey`, but collapsing the right-most bins
  * if the number of bins exceeds `binLimit`
  */
 export class CollapsingHighestDenseStore extends DenseStore {
@@ -100,11 +100,11 @@ export class CollapsingHighestDenseStore extends DenseStore {
      */
     _adjust(newMinKey: number, newMaxKey: number): void {
         if (newMaxKey - newMinKey + 1 > this.length()) {
-            // The range of keys is too wide, the lowest bins need to be collapsed
+            // The range of keys is too wide, the highest bins need to be collapsed
             newMaxKey = newMinKey + this.length() + 1;
 
             if (newMaxKey <= this.minKey) {
-                // Put everything in the first bin
+                // Put everything in the last bin
                 this.offset = newMinKey;
                 this.maxKey = newMaxKey;
                 this.bins.fill(0);
